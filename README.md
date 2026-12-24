@@ -1,100 +1,86 @@
-# Sushi : commande en ligne et gestion de restaurant
+# Tapis Rond : commande en ligne et gestion d’un restaurant de sushis
 
-Application web Java EE pour un restaurant de sushis, composée de deux applications qui partagent les mêmes données :
+Deux applications web Java (servlets et JSP) qui partagent les mêmes données : le site où les clients commandent, et l’espace où le restaurant prépare, sert et suit ses stocks.
 
-- **SushiApp** : le site client (menu, commande en ligne, réservation de table, factures)
-- **SushiAdmin** : le back-office du restaurant (catalogue, stocks, commandes, tableau de bord)
+![Le site client](docs/menu.png)
 
-Projet universitaire réalisé à l'Université de Bordeaux.
+Projet réalisé à l’Université de Bordeaux, puis repris : règles de gestion, sécurité, interface et tests. Le restaurant est fictif.
 
-## Fonctionnalités
+## Côté client
 
-### Site client (SushiApp)
-- Menu avec photos et filtre par catégorie
-- Commande en ligne avec choix du mode de livraison (sur place, à emporter, à domicile)
-- Contrôle de disponibilité : plat en rupture désactivé, alerte « Plus que X » quand le stock est bas
-- Réservation de table par créneau horaire
-- Suivi de ses commandes et réservations
-- **Facture** imprimable ou enregistrable en PDF
+- Carte par catégorie, recherche, filtre végétarien, fiche de chaque plat avec ses allergènes
+- Panier avec total en direct : sur place, à emporter ou livré, dès que possible ou à une heure choisie
+- Suivi de la commande mis à jour tout seul, et facture imprimable, accessibles avec un code secret
+- Réservation d’une table, dans la limite de 30 couverts par créneau
 
-### Back-office (SushiAdmin)
-- **Tableau de bord** : chiffre d'affaires total et du jour, panier moyen, articles vendus, top 5 des plats, commandes par statut, alertes de stock
-- **Gestion des stocks** : stock par plat, sortie automatique à chaque commande, remise en stock en cas d'annulation, réapprovisionnement et seuil d'alerte
-- **Commandes** : suivi du statut (en attente, en préparation, livrée, annulée), facture numérotée (`FAC-2026-0001`) avec TVA restauration à 10 %
-- **Export CSV** des commandes, compatible Excel (montants HT, TVA, TTC)
-- Gestion du catalogue de sushis, des recettes, des modes de livraison et des réservations
-- API REST (`/SushiAdmin/api`) : GET, POST et DELETE sur les sushis, recettes, livraisons et commandes
+## Côté restaurant
+
+![La cuisine](docs/cuisine.png)
+
+- **Cuisine** : les commandes arrivent sans recharger la page, avec le temps d’attente et les précisions du client
+- **Tableau de bord** : ventes du jour et de la semaine, plats les plus commandés, tables du jour, stocks bas
+- Menu, allergènes, stocks, recettes, tarifs de livraison et réservations
+- Historique avec recherche, export CSV pour Excel, et API JSON en lecture : `/SushiAdmin/api?ressource=sushis`
+- Thème clair ou sombre, et pages adaptées au téléphone
+
+## Lancer le projet
+
+Avec Docker, en mode démonstration :
+
+```sh
+docker build -t sushi .
+docker run -p 8080:8080 -e SUSHI_DEMO=true sushi
+```
+
+- Site client : http://localhost:8080
+- Restaurant : http://localhost:8080/SushiAdmin
+
+Sans Docker, il faut un JDK 8 ou plus récent et Tomcat 9 :
+
+```sh
+SERVLET_API=/chemin/tomcat/lib/servlet-api.jar ./construire.sh
+```
+
+Le script lance les tests puis crée `build/ROOT.war` et `build/SushiAdmin.war`, à copier dans le dossier `webapps` de Tomcat. Les deux dossiers `SushiApp` et `SushiAdmin` s’ouvrent aussi comme projets Eclipse.
+
+| Variable | Rôle |
+|---|---|
+| `SUSHI_ADMIN_USER`, `SUSHI_ADMIN_PASSWORD` | Identifiants du restaurant. Sans eux, l’accès est fermé. |
+| `SUSHI_DATA` | Dossier des données. Par défaut `webapps/sushi_data`. |
+| `SUSHI_DEMO` | `true` : accès libre au restaurant, données fictives remises à zéro toutes les six heures. À ne jamais activer avec de vraies données. |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    Client([Client]) --> App[SushiApp<br/>Servlets + JSP]
-    Gerant([Gérant]) --> Admin[SushiAdmin<br/>Servlets + JSP]
-    App --> Metier[Couche métier<br/>Sushi, Commande, Statistiques…]
+    Client --> App[SushiApp]
+    Restaurant --> Admin[SushiAdmin]
+    App --> Metier[metier.Restaurant<br/>règles de gestion]
     Admin --> Metier
-    Metier --> Data[(sushi_data/<br/>fichiers texte partagés)]
+    Metier --> Fichiers[(fichiers texte UTF-8)]
 ```
 
-Le code suit le modèle **MVC** :
+- `metier` : règles et fichiers. Le paquet est copié à l’identique dans les deux applications ; `construire.sh` refuse de continuer si les copies diffèrent.
+- `web` : servlets. `WEB-INF/jsp` et `WEB-INF/tags` : pages et composants.
 
-| Couche | Rôle | Exemples |
-|---|---|---|
-| Modèle (`metier`) | Règles de gestion et persistance | `Sushi` (stock, alertes), `Commande` (totaux HT/TVA/TTC, numéro de facture), `Statistiques`, `FichierUtil` |
-| Contrôleur (`web`) | Servlets qui traitent les requêtes | `CommandeServlet`, `StockServlet`, `TableauDeBordServlet` |
-| Vue (`WEB-INF/jsp`) | Pages JSP avec JSTL | `tableauDeBord.jsp`, `stocks.jsp`, `facture.jsp` |
+Les données sont dans des fichiers texte, sans base de données. Quelques choix en découlent :
 
-### Règles de gestion
+- **Un seul verrou pour les deux applications.** Chacune a sa copie des classes, un `synchronized` ordinaire ne suffirait pas. Le verrou est une chaîne internée, unique dans la machine virtuelle. Un test lance 40 commandes simultanées sur 10 portions.
+- **Écriture dans un fichier temporaire, puis remplacement** : une panne ne laisse pas de fichier à moitié écrit.
+- **Prix et nom du plat gardés dans la commande** : une facture ne change pas si le menu change.
 
-- Une commande n'est enregistrée que si **chaque quantité demandée est disponible** en stock.
-- À l'enregistrement, le stock de chaque plat diminue de la quantité vendue.
-- L'annulation d'une commande **remet les plats en stock**, une seule fois.
-- Un plat est signalé **en stock bas** sous son seuil d'alerte (5 par défaut) et **en rupture** à 0.
-- Les prix sont TTC. Le HT et la TVA (10 %, taux de la restauration) sont calculés sur la facture.
-- Les commandes annulées ne sont pas comptées dans le chiffre d'affaires.
+## Règles et sécurité
 
-### Stockage des données
+- Une commande est refusée en entier si un seul plat manque.
+- Annuler rend les plats au stock, une seule fois. Une commande servie ou annulée est close.
+- Un client ne voit que ses commandes : celles de son navigateur, ou celle dont il a le code.
+- Toute modification passe par un formulaire protégé par un jeton (CSRF).
+- Prix TTC, TVA à 10 %.
 
-Les données sont stockées dans des fichiers texte (un enregistrement par ligne, champs séparés par `;`), dans un dossier `sushi_data` partagé par les deux applications :
+## Limites
 
-| Fichier | Format |
-|---|---|
-| `sushis.txt` | `id;nom;description;prix;categorie;image;stock;seuilAlerte` |
-| `commandes.txt` | `id;client;adresse;statut;idLivraison;idSushi:quantite,...;date` |
-| `recettes.txt`, `livraisons.txt`, `reservations.txt` | gérés depuis le back-office |
+La cuisine et le suivi interrogent le serveur toutes les dix secondes : c’est simple et suffisant pour un restaurant, mais pas instantané.
 
-Les champs ajoutés en fin de ligne (stock, seuil, date) sont **facultatifs** : les anciens fichiers restent lisibles et reçoivent des valeurs par défaut.
+Le verrou ne protège qu’un seul serveur Tomcat : pour en utiliser plusieurs, il faudrait une base de données. Le paiement en ligne n’est pas géré.
 
-## Stack technique
-
-- Java 8, Servlets (`@WebServlet`), JSP, JSTL (`core` et `fmt`)
-- Apache Tomcat 9
-- Bootstrap 5
-- Eclipse (projets « Dynamic Web Project »)
-
-## Installation
-
-1. **Importer dans Eclipse** : *File > Import > Existing Projects into Workspace*, puis sélectionner ce dossier. Eclipse détecte `SushiApp` et `SushiAdmin`.
-2. **Copier les données** : copier le dossier `sushi_data` dans le dossier `webapps` de Tomcat, par exemple `C:\apache-tomcat-9.x\webapps\sushi_data\`. Il contient le menu, les recettes et les modes de livraison. Les commandes et les réservations sont créées automatiquement.
-3. **Lancer Tomcat** avec les deux projets, puis ouvrir :
-   - Site client : http://localhost:8080/SushiApp/sushis
-   - Back-office : http://localhost:8080/SushiAdmin/tableau-de-bord
-
-## Structure
-
-```
-SushiApp/                 site client
-  src/metier/             modèle (partagé avec SushiAdmin)
-  src/web/                servlets client
-  WebContent/WEB-INF/jsp/ pages client
-SushiAdmin/               back-office
-  src/metier/             modèle (identique à SushiApp)
-  src/web/                servlets admin (tableau de bord, stocks, commandes…)
-  src/service/            API REST
-  WebContent/WEB-INF/jsp/ pages admin
-sushi_data/               données initiales à copier dans Tomcat
-```
-
-## Auteur
-
-Amine CHIBOUB · [LinkedIn](https://www.linkedin.com/in/mohamed-amine-chiboub/) · [GitHub](https://github.com/AmineCHIBOUB)
+Icônes [Lucide](https://lucide.dev) (licence ISC), police Schibsted Grotesk (licence OFL). Photos [Unsplash](https://unsplash.com/license), chargées depuis leur serveur.

@@ -1,5 +1,7 @@
 package metier;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 /**
@@ -15,6 +17,18 @@ public class Commande {
 	private ArrayList<CommandeLigne> lignes;
 	// date de la commande au format "yyyy-MM-dd HH:mm"
 	private String date;
+
+	// frais de livraison au moment de la commande
+	private double fraisLivraison;
+
+	// heure demandee par le client, vide pour "des que possible"
+	private String heure = "";
+
+	// precision du client pour la cuisine
+	private String note = "";
+
+	// code secret donne au client pour retrouver sa commande
+	private String code = "";
 
 	// taux de TVA de la restauration (vente a consommer ou a emporter)
 	public static final double TAUX_TVA = 0.10;
@@ -71,10 +85,7 @@ public class Commande {
 		for (CommandeLigne l : lignes) {
 			total += l.getSousTotal();
 		}
-		if (livraison != null) {
-			total += livraison.getTarif();
-		}
-		return total;
+		return total + fraisLivraison;
 	}
 
 	public int getId() {
@@ -118,5 +129,42 @@ public class Commande {
 	}
 	public void setDate(String date) {
 		this.date = date;
+	}
+
+	public double getFraisLivraison() {
+		return fraisLivraison;
+	}
+
+	public void setFraisLivraison(double fraisLivraison) {
+		this.fraisLivraison = fraisLivraison;
+	}
+
+	public String getCode() {
+		return code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
+	public String getHeure() {
+		return heure;
+	}
+
+	public void setHeure(String heure) {
+		this.heure = heure;
+	}
+
+	public String getNote() {
+		return note;
+	}
+
+	public void setNote(String note) {
+		this.note = note;
+	}
+
+	/** minutes depuis la commande */
+	public long getMinutes() {
+		return date.length() < 16 ? 0 : Duration.between(LocalDateTime.parse(date, Restaurant.FORMAT_DATE), LocalDateTime.now(Restaurant.ZONE)).toMinutes();
 	}
 }

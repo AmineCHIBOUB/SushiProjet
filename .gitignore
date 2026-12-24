@@ -10,3 +10,5 @@ reservations.txt
 # Système
 .DS_Store
 Thumbs.db
+sushi_data/
+*.war

@@ -1,149 +1,32 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<fmt:setLocale value="fr_FR"/>
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SushiAdmin - Tableau de bord</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <style>
-        .kpi { border: 1px solid var(--border); background: var(--bg); padding: 1.25rem; height: 100%; }
-        .kpi-label { color: var(--muted); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
-        .kpi-value { color: var(--gold); font-size: 2rem; font-weight: 700; }
-        .kpi-sub { color: var(--muted); font-size: 0.85rem; }
-        .bar { height: 8px; background: var(--gold); }
-    </style>
-</head>
-<body>
-
-<!-- Barre de navigation principale -->
-<nav class="navbar navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="sushis">SushiAdmin</a>
-    <div>
-      <a href="tableau-de-bord" class="btn btn-warning btn-sm me-2">TABLEAU DE BORD</a>
-      <a href="sushis" class="btn btn-outline-light btn-sm me-2">SUSHIS</a>
-      <a href="stocks" class="btn btn-outline-light btn-sm me-2">STOCKS</a>
-      <a href="recettes" class="btn btn-outline-light btn-sm me-2">RECETTES</a>
-      <a href="livraisons" class="btn btn-outline-light btn-sm me-2">LIVRAISONS</a>
-      <a href="commandes" class="btn btn-outline-warning btn-sm me-2">COMMANDES</a>
-      <a href="reservations" class="btn btn-outline-warning btn-sm">RESERVATIONS</a>
-    </div>
-  </div>
-</nav>
-
-<div class="container-fluid mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">TABLEAU DE BORD</h2>
-        <a href="commandes?action=export" class="btn btn-outline-warning btn-sm">Exporter les commandes (CSV)</a>
-    </div>
-
-    <!-- Indicateurs cles -->
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="kpi">
-                <div class="kpi-label">Chiffre d'affaires</div>
-                <div class="kpi-value"><fmt:formatNumber value="${stats.chiffreAffaires}" type="currency" currencySymbol="€"/></div>
-                <div class="kpi-sub"><c:out value="${stats.nombreCommandes}"/> commandes</div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="kpi">
-                <div class="kpi-label">Aujourd'hui</div>
-                <div class="kpi-value"><fmt:formatNumber value="${stats.chiffreAffairesJour}" type="currency" currencySymbol="€"/></div>
-                <div class="kpi-sub"><c:out value="${stats.nombreCommandesJour}"/> commandes</div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="kpi">
-                <div class="kpi-label">Panier moyen</div>
-                <div class="kpi-value"><fmt:formatNumber value="${stats.panierMoyen}" type="currency" currencySymbol="€"/></div>
-                <div class="kpi-sub"><c:out value="${stats.articlesVendus}"/> articles vendus</div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="kpi">
-                <div class="kpi-label">Réservations</div>
-                <div class="kpi-value"><c:out value="${nombreReservations}"/></div>
-                <div class="kpi-sub">tables réservées</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="row g-3">
-
-        <!-- Plats les plus vendus -->
-        <div class="col-12 col-lg-5">
-            <div class="kpi">
-                <h5 class="mb-3">Top 5 des plats vendus</h5>
-                <c:set var="max" value="${0}"/>
-                <c:forEach var="t" items="${stats.topSushis}">
-                    <c:if test="${t.value > max}"><c:set var="max" value="${t.value}"/></c:if>
-                </c:forEach>
-                <c:forEach var="t" items="${stats.topSushis}">
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between">
-                            <span><c:out value="${t.key}"/></span>
-                            <span class="text-warning"><c:out value="${t.value}"/></span>
-                        </div>
-                        <div class="bar" style="width: ${t.value * 100 / max}%"></div>
-                    </div>
-                </c:forEach>
-                <c:if test="${empty stats.topSushis}">
-                    <p class="kpi-sub">Aucune vente pour le moment.</p>
-                </c:if>
-            </div>
-        </div>
-
-        <!-- Commandes par statut -->
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="kpi">
-                <h5 class="mb-3">Commandes par statut</h5>
-                <table class="table table-sm table-dark mb-0">
-                    <c:forEach var="s" items="${stats.commandesParStatut}">
-                        <tr>
-                            <td><c:out value="${s.key}"/></td>
-                            <td class="text-end"><c:out value="${s.value}"/></td>
-                        </tr>
-                    </c:forEach>
-                </table>
-                <c:if test="${empty stats.commandesParStatut}">
-                    <p class="kpi-sub">Aucune commande.</p>
-                </c:if>
-            </div>
-        </div>
-
-        <!-- Alertes de stock -->
-        <div class="col-12 col-md-6 col-lg-4">
-            <div class="kpi">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0">Alertes de stock</h5>
-                    <a href="stocks" class="btn btn-outline-light btn-sm">Gérer</a>
-                </div>
-                <c:forEach var="s" items="${stats.alertesStock}">
-                    <div class="d-flex justify-content-between mb-2">
-                        <span><c:out value="${s.nom}"/></span>
-                        <c:choose>
-                            <c:when test="${s.enRupture}"><span class="badge bg-danger">Rupture</span></c:when>
-                            <c:otherwise><span class="badge bg-warning text-dark"><c:out value="${s.stock}"/> restants</span></c:otherwise>
-                        </c:choose>
-                    </div>
-                </c:forEach>
-                <c:if test="${empty stats.alertesStock}">
-                    <p class="kpi-sub">Tous les stocks sont suffisants.</p>
-                </c:if>
-            </div>
-        </div>
-
-    </div>
+<%@ taglib prefix="s" tagdir="/WEB-INF/tags" %>
+<s:page titre="Tableau de bord" actif="bord">
+<div class="titre"><div><h1>Tableau de bord</h1><p>${enCours > 0 ? enCours : 'Aucune'}&#32;${enCours > 1 ? 'commandes en cours' : 'commande en cours'}</p></div><a class="bouton fort" href="${pageContext.request.contextPath}/commandes"><s:icone nom="chef-hat"/>Ouvrir la cuisine</a></div>
+<c:set var="ecart" value="${precedente > 0 ? (semaine - precedente) * 100 / precedente : 0}"/>
+<div class="chiffres">
+	<div><span>Ventes du jour</span><strong><s:prix valeur="${stats.chiffreAffairesJour}"/></strong><em>${stats.nombreCommandesJour}&#32;${stats.nombreCommandesJour > 1 ? 'commandes' : 'commande'}</em></div>
+	<div><span>Sept derniers jours</span><strong><s:prix valeur="${semaine}"/></strong><c:choose><c:when test="${precedente > 0}"><em class="${ecart < 0 ? 'baisse' : 'hausse'}"><s:icone nom="${ecart < 0 ? 'trending-down' : 'trending-up'}"/>${ecart < 0 ? '' : '+'}<fmt:formatNumber value="${ecart}" maxFractionDigits="0"/> % sur une semaine</em></c:when><c:otherwise><em>pas encore de comparaison</em></c:otherwise></c:choose></div>
+	<div><span>Panier moyen</span><strong><s:prix valeur="${stats.panierMoyen}"/></strong><em>${stats.nombreCommandes} commandes au total</em></div>
+	<div><span>Couverts ce jour</span><strong>${couverts}</strong><em>${tables.size()}&#32;${tables.size() > 1 ? 'tables réservées' : 'table réservée'}</em></div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js" integrity="sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13" crossorigin="anonymous"></script>
-</body>
-</html>
+<c:set var="max" value="1"/><c:forEach items="${jours}" var="j"><c:if test="${j.value > max}"><c:set var="max" value="${j.value}"/></c:if></c:forEach>
+<div class="mosaique">
+	<section class="bloc large"><header><h2>Ventes des 14 derniers jours</h2><small>en euros TTC</small></header>
+		<ol class="barres"><c:forEach items="${jours}" var="j" varStatus="i"><li class="${i.last ? 'jour' : ''}"><b><fmt:formatNumber value="${j.value}" maxFractionDigits="0"/></b><i style="height:${100 * j.value / max}%"></i><span>${j.key.dayOfMonth}/${j.key.monthValue}</span></li></c:forEach></ol>
+	</section>
+	<section class="bloc"><header><h2>Tables du jour</h2><a href="${pageContext.request.contextPath}/reservations">Toutes</a></header>
+		<c:if test="${empty tables}"><p class="vide">Aucune réservation aujourd’hui.</p></c:if>
+		<ul class="liste"><c:forEach items="${tables}" var="r"><li><b class="heure"><c:out value="${r.heure}"/></b><span><c:out value="${r.client}"/><small>${r.nbPersonnes}&#32;${r.nbPersonnes > 1 ? 'personnes' : 'personne'}</small></span><s:statut valeur="${r.statut}"/></li></c:forEach></ul>
+	</section>
+	<section class="bloc large"><header><h2>Les plus commandés</h2></header>
+		<c:set var="premier" value="1"/><c:forEach items="${stats.topSushis}" var="t" varStatus="i"><c:if test="${i.first}"><c:set var="premier" value="${t.value}"/></c:if></c:forEach>
+		<ul class="rangs"><c:forEach items="${stats.topSushis}" var="t"><li><span><c:out value="${t.key}"/></span><span class="jauge"><i style="width:${100 * t.value / premier}%"></i></span><b>${t.value}</b></li></c:forEach></ul>
+	</section>
+	<section class="bloc"><header><h2>À réapprovisionner</h2><a href="${pageContext.request.contextPath}/sushis">Stocks</a></header>
+		<c:if test="${empty stats.alertesStock}"><p class="vide"><s:icone nom="circle-check"/>Tous les stocks sont bons.</p></c:if>
+		<ul class="liste"><c:forEach items="${stats.alertesStock}" var="p"><li><span><c:out value="${p.nom}"/></span><em class="pastille ${p.enRupture ? 'rouge' : 'ambre'}">${p.enRupture ? 'épuisé' : 'reste '.concat(p.stock)}</em></li></c:forEach></ul>
+	</section>
+</div>
+</s:page>
