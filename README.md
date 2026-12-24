@@ -6,6 +6,12 @@ Deux applications web Java (servlets et JSP) qui partagent les mêmes données :
 
 Projet réalisé à l’Université de Bordeaux, puis repris : règles de gestion, sécurité, interface et tests. Le restaurant est fictif.
 
+## Voir le site
+
+**[sushi-demo-7x40.onrender.com](https://sushi-demo-7x40.onrender.com)**
+
+Le bandeau en haut du site mène au [côté restaurant](https://sushi-demo-7x40.onrender.com/SushiAdmin/), ouvert en un clic. Les données sont fictives. Après une période sans visite, le premier chargement prend environ une minute.
+
 ## Côté client
 
 - Carte par catégorie, recherche, filtre végétarien, fiche de chaque plat avec ses allergènes
