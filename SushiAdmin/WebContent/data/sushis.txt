@@ -1,15 +1,18 @@
-1;Salmon Nigiri;Saumon frais premium sur riz vinaigre, touche de wasabi artisanal;8.5;nigiri;https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400
-2;Thon Rouge Nigiri;Thon rouge selection du chef sur riz assaisonne;9.0;nigiri;https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=400
-3;Crevette Nigiri;Crevette cuite delicatement posee sur riz parfume;7.5;nigiri;https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=400
-4;California Roll;Crabe, avocat, concombre enroule de riz et sesame;12.0;maki;https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=400
-5;Dragon Roll;Crevette tempura, avocat, sauce epicee maison;16.5;maki;https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=400
-6;Spicy Tuna Roll;Thon epice, concombre, oignon croquant;14.0;maki;https://images.unsplash.com/photo-1553621042-f6e147245754?w=400
-7;Sashimi Saumon;6 tranches de saumon frais coupe a la perfection;13.5;sashimi;https://images.unsplash.com/photo-1534482421-64566f976cfa?w=400
-8;Sashimi Mixte;Assortiment de poissons frais du jour;18.0;sashimi;https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400
-9;Edamame;Feves de soja chaudes legerement salees;5.0;accompagnement;https://images.unsplash.com/photo-1564093497595-593b96d80571?w=400
-10;Gyoza;6 raviolis japonais grilles au porc et legumes;8.0;accompagnement;https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400
-11;Tempura Crevettes;4 crevettes en beignet leger et croustillant;11.0;accompagnement;https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400
-12;Miso Soup;Soupe traditionnelle au tofu, algues wakame;4.5;accompagnement;https://images.unsplash.com/photo-1607301406259-dfb186e15de8?w=400
-13;Plateau Decouverte;18 pieces variees pour 2 personnes;28.0;plateau;https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=400
-14;Plateau Imperial;32 pieces premium, selection du chef;45.0;plateau;https://images.unsplash.com/photo-1562802378-063ec186a863?w=400
-15;Matcha Tiramisu;Dessert fusion tiramisu au the vert matcha;7.5;dessert;https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400
+1;Nigiri saumon;Saumon frais sur riz vinaigré, touche de wasabi. Les 2 pièces;5.5;nigiri;https://images.unsplash.com/photo-1744360515510-db7bf0f6def8?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.5&fp-z=1.25;20;5;poisson, soja;
+2;Nigiri thon gras;Thon rouge gras, wasabi râpé et gingembre. La pièce;4.5;nigiri;https://images.unsplash.com/photo-1763943431214-275e64002f90?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.62&fp-y=.56&fp-z=1.6;20;5;poisson, soja;
+3;Nigiri crevette;Crevette cuite sur riz parfumé. Les 3 pièces;7.0;nigiri;https://images.unsplash.com/photo-1569945393177-ffe6dc868c0d?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.55&fp-y=.62&fp-z=1.6;20;5;crustacés, soja;
+4;California tobiko;Crabe, avocat et concombre, œufs de poisson volant. Les 8 pièces;13.0;maki;https://images.unsplash.com/photo-1787589481636-a69533c81edb?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.55&fp-z=1.1;20;5;crustacés, poisson, œuf, soja;
+5;Roll crevette tempura;Crevette croustillante, avocat, concombre et mayonnaise épicée. Les 8 pièces;14.5;maki;https://images.unsplash.com/photo-1774635812959-bd5cbaa9e496?auto=format&q=75&w=600&h=450&fit=crop;20;5;crustacés, gluten, œuf, sésame, soja;
+6;Spicy tuna roll;Thon rouge, concombre, avocat et sauce épicée. Les 6 pièces;14.0;maki;https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?auto=format&q=75&w=600&h=450&fit=crop;3;5;poisson, œuf, soja;
+7;Sashimi saumon;Saumon tranché à la commande, deux bouchées de riz. Les 8 tranches;13.5;sashimi;https://images.unsplash.com/photo-1546530785-86397501ae20?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.55&fp-z=1.2;20;5;poisson;
+8;Chirashi du marché;Thon, saumon, Saint-Jacques, crevette et poisson du jour sur riz;19.5;sashimi;https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&q=75&w=600&h=450&fit=crop;5;5;poisson, crustacés, mollusques, soja;
+9;Edamame;Fèves de soja chaudes, fleur de sel;5.0;accompagnement;https://images.unsplash.com/photo-1611810174991-5cdd99a2c6b2?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.4&fp-y=.6&fp-z=1.2;20;5;soja;oui
+10;Gyoza;Raviolis grillés au porc et au chou. Les 5 pièces;8.0;accompagnement;https://images.unsplash.com/photo-1768326119773-05cae29f4106?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.47&fp-z=1;20;5;gluten, soja, sésame;
+11;Tempura de crevettes;Crevettes en beignet léger. Les 4 pièces;11.0;accompagnement;https://images.unsplash.com/photo-1750308250192-af7aefcc4459?auto=format&q=75&w=600&h=450&fit=crop;20;5;crustacés, gluten, œuf;
+12;Soupe miso;Tofu, algue wakame et oignon vert;4.5;accompagnement;https://images.unsplash.com/photo-1763470260582-894ae15f43bb?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.4&fp-y=.35&fp-z=1.7;0;5;soja, poisson;
+13;Plateau découverte;28 pièces variées et edamame, pour deux;34.0;plateau;https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.5&fp-z=1.2;20;5;poisson, crustacés, soja, sésame;
+14;Bateau impérial;48 pièces choisies par le chef, pour quatre;62.0;plateau;https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&q=75&w=600&h=450&fit=crop;20;5;poisson, crustacés, œuf, soja, sésame;
+15;Gâteau matcha;Génoise et mousse au thé vert, filet de chocolat;7.5;dessert;https://images.unsplash.com/photo-1759324351433-c5a1063f8ac6?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.47&fp-z=1;20;5;lait, œuf, gluten;oui
+16;Maki saumon;Saumon et riz vinaigré, algue nori. Les 6 pièces;6.5;maki;https://images.unsplash.com/photo-1617196034738-26c5f7c977ce?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.52&fp-y=.6&fp-z=1.4;20;5;poisson, soja;
+17;Roll saumon avocat;Saumon et avocat en tranches, sésame noir et blanc. Les 8 pièces;13.5;maki;https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&q=75&w=600&h=450&fit=crop;20;5;poisson, lait, sésame, soja;
+18;Mochis aux haricots rouges;Pâte de riz et haricot rouge sucré. Les 3 pièces;7.0;dessert;https://images.unsplash.com/photo-1604498149220-bfb7c7cfd19b?auto=format&q=75&w=600&h=450&fit=crop&crop=focalpoint&fp-x=.45&fp-y=.6&fp-z=1.4;20;5;;oui

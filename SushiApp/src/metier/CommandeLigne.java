@@ -5,6 +5,11 @@ package metier;
  */
 public class CommandeLigne {
 
+	// prix et nom au moment de la commande : une facture ne change plus ensuite
+	private double prix;
+	private String nom;
+
+
 	private Sushi sushi;
 	private int quantite;
 
@@ -14,7 +19,7 @@ public class CommandeLigne {
 
 	// calcul du sous total de la ligne
 	public double getSousTotal() {
-		return sushi.getPrix() * quantite;
+		return prix * quantite;
 	}
 
 	public Sushi getSushi() {
@@ -28,5 +33,21 @@ public class CommandeLigne {
 	}
 	public void setQuantite(int quantite) {
 		this.quantite = quantite;
+	}
+
+	public double getPrix() {
+		return prix;
+	}
+
+	public void setPrix(double prix) {
+		this.prix = prix;
+	}
+
+	public String getNom() {
+		return nom;
+	}
+
+	public void setNom(String nom) {
+		this.nom = nom;
 	}
 }

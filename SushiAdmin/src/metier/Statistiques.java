@@ -40,7 +40,7 @@ public class Statistiques {
 			}
 
 			for (CommandeLigne l : c.getLignes()) {
-				ventesParSushi.merge(l.getSushi().getNom(), l.getQuantite(), Integer::sum);
+				ventesParSushi.merge(l.getNom(), l.getQuantite(), Integer::sum);
 			}
 		}
 

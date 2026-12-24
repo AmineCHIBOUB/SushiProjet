@@ -1,0 +1,12 @@
+# deploiement gratuit de la demonstration sur Render (New > Blueprint)
+services:
+  - type: web
+    name: sushi-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /SushiAdmin/connexion
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: SUSHI_DEMO
+        value: "true"

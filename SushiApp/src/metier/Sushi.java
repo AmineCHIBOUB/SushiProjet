@@ -15,6 +15,10 @@ public class Sushi {
 	// en dessous de ce seuil, le plat est signale en stock bas
 	private int seuilAlerte;
 
+	// allergenes a declarer, separes par des virgules
+	private String allergenes = "";
+	private boolean vegetarien;
+
 	// valeurs par defaut pour les plats crees avant la gestion de stock
 	public static final int STOCK_DEFAUT = 50;
 	public static final int SEUIL_DEFAUT = 5;
@@ -92,5 +96,21 @@ public class Sushi {
 	}
 	public void setSeuilAlerte(int seuilAlerte) {
 		this.seuilAlerte = seuilAlerte;
+	}
+
+	public String getAllergenes() {
+		return allergenes;
+	}
+
+	public void setAllergenes(String allergenes) {
+		this.allergenes = allergenes;
+	}
+
+	public boolean isVegetarien() {
+		return vegetarien;
+	}
+
+	public void setVegetarien(boolean vegetarien) {
+		this.vegetarien = vegetarien;
 	}
 }

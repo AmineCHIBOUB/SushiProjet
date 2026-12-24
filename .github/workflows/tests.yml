@@ -1,0 +1,13 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # l image compile les deux applications et lance les tests
+      - run: docker build -t sushi .
+      - run: |
+          docker run -d -p 8080:8080 -e SUSHI_DEMO=true sushi
+          for i in $(seq 40); do curl -sf localhost:8080/SushiAdmin/connexion > /dev/null && break; sleep 2; done
+          curl -sf localhost:8080/ | grep -q "Nigiri saumon"

@@ -1,5 +1,5 @@
-1;California Roll Maison;riz a sushi, vinaigre de riz, crabe, avocat, concombre, sesame, nori;Cuire le riz et assaisonner. Etaler sur nori, ajouter garniture, rouler serrer et couper en 8
-2;Saumon Nigiri;riz a sushi, saumon frais, wasabi, vinaigre de riz;Former des boulettes de riz ovales, deposer une pointe de wasabi et le saumon tranche finement
-3;Miso Soup Traditionnelle;pate miso blanc, tofu soyeux, algues wakame, oignon vert, dashi;Chauffer le dashi, dissoudre le miso, ajouter tofu et algues, servir chaud
-4;Gyoza Porc Legumes;pate a gyoza, porc hache, chou, gingembre, ail, sauce soja, huile sesame;Melanger la farce, garnir les pates, plier en demi-lune, griller puis cuire a la vapeur
-5;Dragon Roll Special;crevette tempura, avocat, concombre, sauce epicee, tobiko, nori, riz;Rouler la crevette tempura dans le riz, couvrir d avocat tranche, napper de sauce
+1;California tobiko;riz à sushi, vinaigre de riz, crabe, avocat, concombre, tobiko, nori;Cuire et assaisonner le riz. L’étaler sur le nori, ajouter la garniture, rouler serré puis couper en 8.
+2;Nigiri saumon;riz à sushi, saumon frais, wasabi, vinaigre de riz;Former des boulettes de riz ovales. Déposer une pointe de wasabi puis le saumon tranché finement.
+3;Soupe miso;pâte miso blanche, tofu soyeux, algue wakame, oignon vert, dashi;Chauffer le dashi sans le faire bouillir. Dissoudre le miso, ajouter le tofu et l’algue, servir chaud.
+4;Gyoza;pâte à gyoza, porc haché, chou, gingembre, ail, sauce soja, huile de sésame;Mélanger la farce, garnir les pâtes et plier en demi-lune. Griller une face puis finir à la vapeur.
+5;Roll crevette tempura;crevette tempura, avocat, concombre, mayonnaise épicée, sésame, nori, riz;Rouler la crevette tempura dans le riz. Couper en 8 et ajouter une pointe de mayonnaise épicée.

@@ -18,6 +18,9 @@ public class Reservation {
 	// statut : confirmee, en attente, annulee
 	private String statut;
 
+	// code secret donne au client pour retrouver sa reservation
+	private String code = "";
+
 	public Reservation() {
 		// TODO Auto-generated constructor stub
 		// par defaut la reservation est en attente
@@ -65,5 +68,13 @@ public class Reservation {
 	}
 	public void setStatut(String statut) {
 		this.statut = statut;
+	}
+
+	public String getCode() {
+		return code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
 	}
 }

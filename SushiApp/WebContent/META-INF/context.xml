@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+	<!-- derriere un hebergeur HTTPS : cookies et redirections en https -->
+	<Valve className="org.apache.catalina.valves.RemoteIpValve" protocolHeader="x-forwarded-proto"/>
+	<CookieProcessor sameSiteCookies="lax"/>
+</Context>
